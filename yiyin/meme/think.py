@@ -38,7 +38,7 @@ class _TemplateConfig:
 _DEFAULT_TEMPLATE = _TemplateConfig(image_path=THINK_DIR / '0.jpg', bubble_left_ratio=0.05, bubble_top_ratio=0.04, bubble_width_ratio=0.4, bubble_height_ratio=0.22, bubble_padding_ratio=0.03, center_offset_x_ratio=0.045, center_offset_y_ratio=0.08)
 _COMMON_TEMPLATE = _TemplateConfig(image_path=THINK_DIR / '1.jpg', bubble_left_ratio=0.075, bubble_top_ratio=0.085, bubble_width_ratio=0.43, bubble_height_ratio=0.215, bubble_padding_ratio=0.02, center_offset_x_ratio=0.02, center_offset_y_ratio=0.075)
 _SALT_TEMPLATE = _TemplateConfig(image_path=THINK_DIR / '17.jpg', bubble_left_ratio=0.05, bubble_top_ratio=0.06, bubble_width_ratio=0.34, bubble_height_ratio=0.34, bubble_padding_ratio=0.0, center_offset_x_ratio=0.0, center_offset_y_ratio=0.0)
-_SCALED_TEMPLATE_SCALES = {'15.jpg': 1254 / 600}
+_SCALED_TEMPLATE_SCALES = {'15.jpg': 1254 / 600, '18.jpg': 1024 / 600}
 
 def _load_template_map() -> dict[str, str]:
     if not THINK_LIST_PATH.exists():

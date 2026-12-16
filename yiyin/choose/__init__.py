@@ -38,7 +38,7 @@ def parse_choice(text: str) -> Choice | None:
     text = text.strip()
     if command := COMMAND.match(text):
         options = tuple(filter(None, re.split(r"\s+|还是", text[command.end():])))
-    elif text.startswith("#"):
+    elif text.startswith(("#", "＃")):
         question = text[1:].strip()
         if "还是" in question:
             options = tuple(option.strip() for option in question.split("还是") if option.strip())

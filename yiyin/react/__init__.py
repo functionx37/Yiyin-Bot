@@ -1,4 +1,4 @@
-"""为没有匹配到选择指令的 # 消息发送随机引用回复。"""
+"""为没有匹配到选择指令的 # 或 ＃ 消息发送随机引用回复。"""
 
 import json
 import random
@@ -38,10 +38,10 @@ async def react_rule(event: Event) -> bool:
         return False
 
     text = event.get_plaintext().strip()
-    if not text.startswith("#") or text.count("#") > 1 or "＃" in text:
+    if not text.startswith(("#", "＃")) or text.count("#") + text.count("＃") > 1:
         return False
     if isinstance(event, GroupMessageCreateEvent) and sender_is_bot is None:
-        if text.startswith(("# ", "#\t")):
+        if text[1:2] in (" ", "\t"):
             return False
 
     body = text[1:].strip()
